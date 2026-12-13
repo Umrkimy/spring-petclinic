@@ -42,6 +42,13 @@ class VetController {
 		this.vetRepository = vetRepository;
 	}
 
+	@GetMapping("/vets/new")
+	public String showAddVetForm(Model model) {
+		model.addAttribute("vetForm", new VetForm());
+		model.addAttribute("specialties", this.vetRepository.findSpecialties());
+		return "vets/addVetForm";
+	}
+
 	@GetMapping("/vets.html")
 	public String showVetList(@RequestParam(defaultValue = "1") int page, Model model,
 			RedirectAttributes redirectAttributes) {
