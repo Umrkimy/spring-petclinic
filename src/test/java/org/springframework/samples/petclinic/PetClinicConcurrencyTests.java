@@ -8,6 +8,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +54,12 @@ public class PetClinicConcurrencyTests {
 
 		RestTemplate template = restTemplateBuilder.baseUri("http://localhost:" + port).build();
 
+		ResponseEntity<String> form = template.getForEntity("/owners/" + ownerId + "/pets/new", String.class);
+		String sessionCookie = form.getHeaders().getFirst(HttpHeaders.SET_COOKIE).split(";")[0];
+		Matcher csrfMatcher = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"").matcher(form.getBody());
+		assertThat(csrfMatcher.find()).isTrue();
+		String csrfToken = csrfMatcher.group(1);
+
 		int threadCount = 2;
 		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
 		CountDownLatch readyLatch = new CountDownLatch(threadCount);
@@ -69,11 +77,13 @@ public class PetClinicConcurrencyTests {
 
 					HttpHeaders headers = new HttpHeaders();
 					headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+					headers.add(HttpHeaders.COOKIE, sessionCookie);
 
 					MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
 					map.add("name", duplicatePetName);
 					map.add("birthDate", "2020-01-01");
 					map.add("type", "cat");
+					map.add("_csrf", csrfToken);
 
 					HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
 
