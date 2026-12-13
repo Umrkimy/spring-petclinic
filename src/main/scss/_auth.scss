@@ -1,0 +1,122 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem .75rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 26rem;
+  background: #fff;
+  border: 1px solid #d8ded8;
+  border-top: 4px solid #6db33f;
+  border-radius: .75rem;
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+  box-shadow: 0 .35rem 1.25rem rgba(33, 47, 37, .07);
+
+  h1 {
+    margin: 0 0 .35rem;
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+}
+
+.auth-card-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #eff7ef;
+  color: #355e3b;
+  font-size: 1.35rem;
+}
+
+.auth-subtitle {
+  margin: 0 0 1.5rem;
+  color: #525c54;
+}
+
+.auth-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+  padding: .7rem .85rem;
+  border: 1px solid;
+  border-radius: .5rem;
+  font-size: .95rem;
+
+  .fa {
+    margin-top: .2rem;
+  }
+}
+
+.auth-alert-error {
+  background: #fbeaec;
+  border-color: #f1c2c7;
+  color: #8a1f2b;
+}
+
+.auth-alert-success {
+  background: #eff7ef;
+  border-color: #c9e2c9;
+  color: #21472b;
+}
+
+.auth-field {
+  margin-bottom: 1.1rem;
+
+  .form-label {
+    font-weight: 700;
+  }
+}
+
+.auth-input {
+  position: relative;
+
+  .fa {
+    position: absolute;
+    top: 50%;
+    left: .85rem;
+    transform: translateY(-50%);
+    color: #7b857d;
+    pointer-events: none;
+  }
+
+  .form-control {
+    min-height: 2.75rem;
+    padding-left: 2.4rem;
+    border-color: #bec6bf;
+    border-radius: .45rem;
+
+    &:focus {
+      border-color: #3e704a;
+      box-shadow: 0 0 0 .2rem rgba(62, 112, 74, .16);
+    }
+  }
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  border-radius: .45rem;
+  background: #2c5234;
+  color: #fff;
+  font-weight: 700;
+
+  &:hover,
+  &:active,
+  &:focus {
+    background: #214329;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #355e3b;
+    outline-offset: 3px;
+  }
+}
