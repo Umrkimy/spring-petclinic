@@ -1,9 +1,13 @@
 package org.springframework.samples.petclinic.system;
 
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.logout;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -56,6 +60,41 @@ class SecurityConfigTests {
 		this.mockMvc.perform(formLogin().user("admin").password("admin"))
 			.andExpect(redirectedUrl("/"))
 			.andExpect(authenticated().withRoles("ADMIN"));
+	}
+
+	@Test
+	void loginPageShowsForm() throws Exception {
+		this.mockMvc.perform(get("/login"))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("id=\"login-form\"")))
+			.andExpect(content().string(containsString("name=\"_csrf\"")));
+	}
+
+	@Test
+	void loginPageShowsErrorAndLogoutMessages() throws Exception {
+		this.mockMvc.perform(get("/login").param("error", ""))
+			.andExpect(content().string(containsString("Wrong username or password")));
+		this.mockMvc.perform(get("/login").param("logout", ""))
+			.andExpect(content().string(containsString("You have been logged out")));
+	}
+
+	@Test
+	@WithMockUser(roles = "STAFF")
+	void logoutGoesBackToLogin() throws Exception {
+		this.mockMvc.perform(logout()).andExpect(redirectedUrl("/login?logout")).andExpect(unauthenticated());
+	}
+
+	@Test
+	@WithMockUser(roles = "STAFF")
+	void navbarShowsLogoutWhenLoggedIn() throws Exception {
+		this.mockMvc.perform(get("/")).andExpect(content().string(containsString("action=\"/logout\"")));
+	}
+
+	@Test
+	void navbarShowsLoginWhenLoggedOut() throws Exception {
+		this.mockMvc.perform(get("/"))
+			.andExpect(content().string(containsString("href=\"/login\"")))
+			.andExpect(content().string(not(containsString("action=\"/logout\""))));
 	}
 
 	@Test
