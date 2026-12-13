@@ -33,6 +33,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -92,6 +93,8 @@ class VetWriteIntegrationTests {
 			.andExpect(content().string(containsString("/vets/new")))
 			.andExpect(content().string(containsString("/vets/" + id + "/edit")))
 			.andExpect(content().string(containsString("/vets/" + id + "/delete")))
+			.andExpect(content().string(containsString(">Edit</a>")))
+			.andExpect(content().string(containsString(">Delete</a>")))
 			.andExpect(content().string(containsString("Veterinarian saved.")));
 	}
 
@@ -102,12 +105,14 @@ class VetWriteIntegrationTests {
 			.perform(post("/vets/new").with(csrf())
 				.param("firstName", " ")
 				.param("lastName", "x".repeat(31))
-				.param("specialtyIds", "99999"))
+				.param("specialtyIds", "1", "99999"))
 			.andExpect(status().isOk())
 			.andExpect(model().attributeHasFieldErrors("vetForm", "firstName", "lastName", "specialtyIds"))
 			.andExpect(content().string(containsString("Enter a name.")))
 			.andExpect(content().string(containsString("Use 30 characters or fewer.")))
-			.andExpect(content().string(containsString("Choose specialties from the list.")));
+			.andExpect(content().string(containsString("Choose specialties from the list.")))
+			.andExpect(content().string(matchesPattern("(?s).*<input(?=[^>]*name=\"specialtyIds\")"
+					+ "(?=[^>]*value=\"1\")(?=[^>]*\\bchecked\\b)[^>]*>.*")));
 		assertThat(this.vets.findAll()).hasSize(before);
 	}
 

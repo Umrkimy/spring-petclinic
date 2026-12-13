@@ -58,7 +58,8 @@ class AddVetFormIntegrationTests {
 		assertThat(response.getBody()).contains("Tierarzt hinzufügen")
 			.containsPattern("<input[^>]*name=\"firstName\"[^>]*>")
 			.containsPattern("<input[^>]*name=\"lastName\"[^>]*>")
-			.containsPattern("<select(?=[^>]*name=\"specialtyIds\")(?=[^>]*\\bmultiple\\b)[^>]*>")
+			.containsPattern("<input(?=[^>]*name=\"specialtyIds\")(?=[^>]*type=\"checkbox\")(?=[^>]*value=\"1\")[^>]*>")
+			.containsPattern("<input(?=[^>]*name=\"specialtyIds\")(?=[^>]*type=\"checkbox\")(?=[^>]*value=\"3\")[^>]*>")
 			.containsSubsequence("dentistry", "radiology", "surgery")
 			.containsPattern("<input type=\"hidden\" name=\"_csrf\" value=\"[^\"]+\"");
 	}

@@ -1,0 +1,123 @@
+.vet-list-page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 .75rem;
+}
+
+.vet-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: .45rem;
+  }
+}
+
+.vet-list-frame {
+  background: #fff;
+  border: 1px solid #d8ded8;
+  border-radius: .75rem;
+  box-shadow: 0 .35rem 1.25rem rgba(33, 47, 37, .07);
+}
+
+.vet-list-table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: #f1f6f1;
+
+  thead th {
+    background: #edf3ed;
+    color: #2d4432;
+  }
+
+  th,
+  td {
+    padding: .75rem clamp(.625rem, 2vw, 1rem);
+    border-color: #e2e8e2;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+.vet-list-specialties,
+.vet-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+
+.vet-list-specialty {
+  padding: .125rem .5rem;
+  border-radius: 1rem;
+  background: #eaf4ec;
+  color: #26472d;
+  font-size: .875rem;
+}
+
+.vet-list-actions .btn {
+  min-height: 2rem;
+  padding-inline: .65rem;
+  border-radius: .4rem;
+}
+
+.vet-list-edit {
+  border-color: #a5b9aa;
+  color: #244b2c;
+
+  &:hover {
+    border-color: #65876b;
+    background: #eaf4ec;
+    color: #1b3c23;
+  }
+}
+
+.vet-list-delete {
+  border-color: #dfb9b9;
+  color: #922f35;
+
+  &:hover {
+    border-color: #bd7378;
+    background: #fbebeb;
+    color: #762127;
+  }
+}
+
+.vet-list-heading .btn:focus-visible,
+.vet-list-actions .btn:focus-visible {
+  outline: 2px solid #355e3b;
+  outline-offset: 2px;
+}
+
+.vet-list-pagination {
+  margin-top: 1rem;
+
+  .pagination {
+    --bs-pagination-color: #2c5234;
+    --bs-pagination-hover-color: #1b3c23;
+    --bs-pagination-hover-bg: #eaf4ec;
+    --bs-pagination-active-bg: #2c5234;
+    --bs-pagination-active-border-color: #2c5234;
+  }
+
+  .page-link {
+    min-width: 2rem;
+    text-align: center;
+  }
+}

@@ -1,0 +1,162 @@
+.vet-form-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 .75rem;
+
+  h1 {
+    margin: .75rem 0 1.5rem;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -.025em;
+  }
+
+  .form-label,
+  legend {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .form-control {
+    min-height: 2.75rem;
+    border-color: #bec6bf;
+
+    &:focus {
+      border-color: #3e704a;
+      box-shadow: 0 0 0 .2rem rgba(62, 112, 74, .16);
+    }
+
+    &.is-invalid {
+      border-color: #b02a37;
+    }
+  }
+}
+
+.vet-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #355e3b;
+  font-weight: 700;
+}
+
+.vet-form-card {
+  background: #fff;
+  border: 1px solid #d8ded8;
+  border-top: 4px solid $spring-green;
+  border-radius: .75rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  box-shadow: 0 .35rem 1.25rem rgba(33, 47, 37, .07);
+}
+
+.vet-form-names,
+.vet-form-options {
+  display: grid;
+  gap: 1rem;
+}
+
+.vet-form-names {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vet-form-specialties {
+  margin-top: 1.75rem;
+}
+
+.vet-form-help {
+  color: #525c54;
+  font-size: .9rem;
+  margin: 0 0 .875rem;
+}
+
+.vet-form-options {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: .625rem;
+}
+
+.vet-specialty-option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  padding: .625rem .75rem;
+  border: 1px solid #d8ded8;
+  border-radius: .5rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    border-color: #65876b;
+  }
+
+  &:has(:checked) {
+    color: #21472b;
+    background: #eff7ef;
+    border-color: #65876b;
+  }
+
+  &:focus-within {
+    outline: 2px solid #355e3b;
+    outline-offset: 2px;
+  }
+}
+
+.vet-form-check {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #355e3b;
+}
+
+.vet-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-top: 1px solid #e3e8e3;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+
+  .btn {
+    min-height: 2.75rem;
+    padding: .6rem 1rem;
+    border-radius: .45rem;
+
+    &:focus-visible {
+      outline: 2px solid #355e3b;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.vet-form-cancel {
+  background: #fff;
+  color: #34302d;
+  border: 1px solid #bec6bf;
+
+  &:hover {
+    background: #f2f5f2;
+    border-color: #65876b;
+  }
+}
+
+.vet-form-submit {
+  background: #2c5234;
+  color: #fff;
+
+  &:hover,
+  &:active {
+    background: #214329;
+    color: #fff;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .vet-form-names,
+  .vet-form-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vet-form-actions {
+    flex-direction: column-reverse;
+  }
+}

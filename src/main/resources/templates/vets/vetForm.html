@@ -4,39 +4,52 @@
 
 <body>
 
-  <h2 th:text="${editing} ? #{editVet} : #{addVet}">Add Veterinarian</h2>
-  <form th:object="${vetForm}" class="form-horizontal" id="vet-form" method="post">
-    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-    <div class="form-group">
-      <label class="col-sm-2 control-label" for="firstName" th:text="#{firstName}">First Name</label>
-      <div class="col-sm-10">
-        <input class="form-control" type="text" th:field="*{firstName}" maxlength="30" required />
-        <div class="text-danger" th:errors="*{firstName}"></div>
+  <section class="vet-form-page" aria-labelledby="vet-form-title">
+    <a class="vet-form-back" th:href="@{/vets.html}">
+      <span class="fa fa-angle-left" aria-hidden="true"></span>
+      <span th:text="#{vets}">Veterinarians</span>
+    </a>
+    <h1 id="vet-form-title" th:text="${editing} ? #{editVet} : #{addVet}">Add Veterinarian</h1>
+
+    <form th:object="${vetForm}" id="vet-form" method="post" class="vet-form-card">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+      <div class="vet-form-names">
+        <div>
+          <label class="form-label" for="firstName" th:text="#{firstName}">First Name</label>
+          <input class="form-control" type="text" th:field="*{firstName}" maxlength="30" autocomplete="given-name" required
+            th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'"
+            th:attr="aria-invalid=${#fields.hasErrors('firstName')} ? 'true' : null,aria-describedby=${#fields.hasErrors('firstName')} ? 'vet-first-name-error' : null" />
+          <div class="invalid-feedback" id="vet-first-name-error" th:errors="*{firstName}"></div>
+        </div>
+        <div>
+          <label class="form-label" for="lastName" th:text="#{lastName}">Last Name</label>
+          <input class="form-control" type="text" th:field="*{lastName}" maxlength="30" autocomplete="family-name" required
+            th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'"
+            th:attr="aria-invalid=${#fields.hasErrors('lastName')} ? 'true' : null,aria-describedby=${#fields.hasErrors('lastName')} ? 'vet-last-name-error' : null" />
+          <div class="invalid-feedback" id="vet-last-name-error" th:errors="*{lastName}"></div>
+        </div>
       </div>
-    </div>
-    <div class="form-group">
-      <label class="col-sm-2 control-label" for="lastName" th:text="#{lastName}">Last Name</label>
-      <div class="col-sm-10">
-        <input class="form-control" type="text" th:field="*{lastName}" maxlength="30" required />
-        <div class="text-danger" th:errors="*{lastName}"></div>
+
+      <fieldset class="vet-form-specialties"
+        th:attr="aria-describedby=${#fields.hasErrors('specialtyIds')} ? 'vet-specialty-help vet-specialty-error' : 'vet-specialty-help'">
+        <legend th:text="#{specialties}">Specialties</legend>
+        <p class="vet-form-help" id="vet-specialty-help" th:text="#{vetSpecialtiesHelp}">Choose any that apply. You can leave this blank.</p>
+        <div class="vet-form-options">
+          <label class="vet-specialty-option" th:each="specialty : ${specialties}">
+            <input class="vet-form-check" type="checkbox" th:field="*{specialtyIds}" th:value="${specialty.id}" />
+            <span th:text="${specialty.name}"></span>
+          </label>
+        </div>
+        <div class="text-danger mt-2" id="vet-specialty-error" th:if="${#fields.hasErrors('specialtyIds')}"
+          th:text="#{vetSpecialtiesInvalid}"></div>
+      </fieldset>
+
+      <div class="vet-form-actions">
+        <a class="btn vet-form-cancel" th:href="@{/vets.html}" th:text="#{cancel}">Cancel</a>
+        <button class="btn vet-form-submit" type="submit" th:text="${editing} ? #{vetSaveAction} : #{vetAddAction}">Add</button>
       </div>
-    </div>
-    <div class="form-group">
-      <label class="col-sm-2 control-label" for="specialtyIds" th:text="#{specialties}">Specialties</label>
-      <div class="col-sm-10">
-        <select class="form-select" th:field="*{specialtyIds}" multiple>
-          <option th:each="specialty : ${specialties}" th:value="${specialty.id}" th:text="${specialty.name}"></option>
-        </select>
-        <div class="text-danger" th:if="${#fields.hasErrors('specialtyIds')}" th:text="#{vetSpecialtiesInvalid}"></div>
-      </div>
-    </div>
-    <div class="form-group">
-      <div class="col-sm-offset-2 col-sm-10">
-        <button class="btn btn-primary" type="submit" th:text="${editing} ? #{editVet} : #{addVet}">Add Veterinarian</button>
-        <a class="btn btn-secondary" th:href="@{/vets.html}" th:text="#{cancel}">Cancel</a>
-      </div>
-    </div>
-  </form>
+    </form>
+  </section>
 
 </body>
 
