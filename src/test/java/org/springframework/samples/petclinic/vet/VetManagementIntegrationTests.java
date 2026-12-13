@@ -66,4 +66,19 @@ class VetManagementIntegrationTests {
 			.isInstanceOf(HttpClientErrorException.NotFound.class);
 	}
 
+	@Test
+	void showsConfirmationForSelectedVetWithoutDeleting() {
+		var client = this.builder.baseUri("http://localhost:" + this.port)
+			.defaultHeader(HttpHeaders.COOKIE, TestLogin.sessionCookie(this.port, "admin", "admin"))
+			.build();
+
+		var response = client.getForEntity("/vets/3/delete", String.class);
+
+		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+		assertThat(response.getBody()).contains("Delete this veterinarian?", "Linda Douglas")
+			.containsPattern("<input type=\"hidden\" name=\"_csrf\" value=\"[^\"]+\"")
+			.containsPattern("<button[^>]*\\bdisabled\\b[^>]*>Delete Veterinarian</button>");
+		assertThat(client.getForEntity("/vets/3/edit", String.class).getStatusCode()).isEqualTo(HttpStatus.OK);
+	}
+
 }

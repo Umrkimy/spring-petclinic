@@ -60,6 +60,12 @@ class VetController {
 		return showVetForm(form, true, model);
 	}
 
+	@GetMapping("/vets/{vetId}/delete")
+	public String showDeleteVetConfirmation(@PathVariable int vetId, Model model) {
+		model.addAttribute("vet", findVet(vetId));
+		return "vets/deleteVet";
+	}
+
 	private String showVetForm(VetForm form, boolean editing, Model model) {
 		model.addAttribute("vetForm", form);
 		model.addAttribute("editing", editing);
