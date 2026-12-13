@@ -20,11 +20,14 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
@@ -44,9 +47,28 @@ class VetController {
 
 	@GetMapping("/vets/new")
 	public String showAddVetForm(Model model) {
-		model.addAttribute("vetForm", new VetForm());
+		return showVetForm(new VetForm(), false, model);
+	}
+
+	@GetMapping("/vets/{vetId}/edit")
+	public String showEditVetForm(@PathVariable int vetId, Model model) {
+		Vet vet = findVet(vetId);
+		VetForm form = new VetForm();
+		form.setFirstName(vet.getFirstName());
+		form.setLastName(vet.getLastName());
+		form.setSpecialtyIds(vet.getSpecialties().stream().map(Specialty::getId).toList());
+		return showVetForm(form, true, model);
+	}
+
+	private String showVetForm(VetForm form, boolean editing, Model model) {
+		model.addAttribute("vetForm", form);
+		model.addAttribute("editing", editing);
 		model.addAttribute("specialties", this.vetRepository.findSpecialties());
-		return "vets/addVetForm";
+		return "vets/vetForm";
+	}
+
+	private Vet findVet(int vetId) {
+		return this.vetRepository.findById(vetId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 	}
 
 	@GetMapping("/vets.html")

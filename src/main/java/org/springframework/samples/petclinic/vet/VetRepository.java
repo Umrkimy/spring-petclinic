@@ -26,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repository class for <code>Vet</code> domain objects All method names are compliant
@@ -61,6 +62,9 @@ public interface VetRepository extends Repository<Vet, Integer> {
 	@Transactional(readOnly = true)
 	@Query("select specialty from Specialty specialty order by specialty.name")
 	List<Specialty> findSpecialties();
+
+	@Transactional(readOnly = true)
+	Optional<Vet> findById(Integer id);
 
 	@Transactional
 	@CacheEvict(cacheNames = "vets", allEntries = true)
