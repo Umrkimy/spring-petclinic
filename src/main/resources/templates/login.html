@@ -4,30 +4,40 @@
 
 <body>
 
-  <h2 th:text="#{login}">Login</h2>
+  <section class="auth-page" aria-labelledby="login-title">
+    <div class="auth-card">
+      <div class="auth-card-icon" aria-hidden="true"><span class="fa fa-paw"></span></div>
+      <h1 id="login-title" th:text="#{login}">Login</h1>
+      <p class="auth-subtitle" th:text="#{loginSubtitle}">Sign in to manage owners, pets and visits.</p>
 
-  <div th:if="${param.error}" class="alert alert-danger" th:text="#{loginError}">Wrong username or password</div>
-  <div th:if="${param.logout}" class="alert alert-success" th:text="#{loggedOut}">You have been logged out</div>
+      <div th:if="${param.error}" class="auth-alert auth-alert-error" role="alert">
+        <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+        <span th:text="#{loginError}">Wrong username or password</span>
+      </div>
+      <div th:if="${param.logout}" class="auth-alert auth-alert-success" role="status">
+        <span class="fa fa-check-circle" aria-hidden="true"></span>
+        <span th:text="#{loggedOut}">You have been logged out</span>
+      </div>
 
-  <form th:action="@{/login}" method="post" class="form-horizontal" id="login-form">
-    <div class="form-group">
-      <label for="username" class="col-sm-2 control-label" th:text="#{username}">Username</label>
-      <div class="col-sm-10">
-        <input class="form-control" type="text" id="username" name="username" autocomplete="username" required autofocus />
-      </div>
+      <form th:action="@{/login}" method="post" id="login-form">
+        <div class="auth-field">
+          <label for="username" class="form-label" th:text="#{username}">Username</label>
+          <div class="auth-input">
+            <span class="fa fa-user" aria-hidden="true"></span>
+            <input class="form-control" type="text" id="username" name="username" autocomplete="username" required autofocus />
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="password" class="form-label" th:text="#{password}">Password</label>
+          <div class="auth-input">
+            <span class="fa fa-lock" aria-hidden="true"></span>
+            <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required />
+          </div>
+        </div>
+        <button type="submit" class="btn auth-submit" th:text="#{login}">Login</button>
+      </form>
     </div>
-    <div class="form-group">
-      <label for="password" class="col-sm-2 control-label" th:text="#{password}">Password</label>
-      <div class="col-sm-10">
-        <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required />
-      </div>
-    </div>
-    <div class="form-group">
-      <div class="col-sm-offset-2 col-sm-10">
-        <button type="submit" class="btn btn-primary" th:text="#{login}">Login</button>
-      </div>
-    </div>
-  </form>
+  </section>
 
 </body>
 
