@@ -12,7 +12,15 @@ public class SecurityConfig {
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+		http.authorizeHttpRequests(
+				auth -> auth.requestMatchers("/", "/login", "/register", "/error", "/resources/**", "/webjars/**")
+					.permitAll()
+					.requestMatchers("/admin/**", "/vets/new", "/vets/*/edit", "/vets/*/delete")
+					.hasRole("ADMIN")
+					.anyRequest()
+					.hasAnyRole("ADMIN", "STAFF"))
+			.formLogin(form -> form.loginPage("/login").permitAll())
+			.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
 		return http.build();
 	}
 
