@@ -9529,4 +9529,220 @@ strong {
     margin-top: 10px;
     margin-bottom: 30px; } }
 
+.vet-form-page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 .75rem; }
+  .vet-form-page h1, .vet-form-page .h1 {
+    margin: .75rem 0 1.5rem;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -.025em; }
+  .vet-form-page .form-label,
+  .vet-form-page legend {
+    font-size: 1rem;
+    font-weight: 700; }
+  .vet-form-page .form-control {
+    min-height: 2.75rem;
+    border-color: #bec6bf; }
+    .vet-form-page .form-control:focus {
+      border-color: #3e704a;
+      box-shadow: 0 0 0 0.2rem rgba(62, 112, 74, 0.16); }
+    .vet-form-page .form-control.is-invalid {
+      border-color: #b02a37; }
+
+.vet-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: #355e3b;
+  font-weight: 700; }
+
+.vet-form-card {
+  background: #fff;
+  border: 1px solid #d8ded8;
+  border-top: 4px solid #6db33f;
+  border-radius: .75rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  box-shadow: 0 0.35rem 1.25rem rgba(33, 47, 37, 0.07); }
+
+.vet-form-names,
+.vet-form-options {
+  display: grid;
+  gap: 1rem; }
+
+.vet-form-names {
+  grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.vet-form-specialties {
+  margin-top: 1.75rem; }
+
+.vet-form-help {
+  color: #525c54;
+  font-size: .9rem;
+  margin: 0 0 .875rem; }
+
+.vet-form-options {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: .625rem; }
+
+.vet-specialty-option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.75rem;
+  padding: .625rem .75rem;
+  border: 1px solid #d8ded8;
+  border-radius: .5rem;
+  cursor: pointer;
+  overflow-wrap: anywhere; }
+  .vet-specialty-option:hover {
+    border-color: #65876b; }
+  .vet-specialty-option:has(:checked) {
+    color: #21472b;
+    background: #eff7ef;
+    border-color: #65876b; }
+  .vet-specialty-option:focus-within {
+    outline: 2px solid #355e3b;
+    outline-offset: 2px; }
+
+.vet-form-check {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #355e3b; }
+
+.vet-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem;
+  border-top: 1px solid #e3e8e3;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem; }
+  .vet-form-actions .btn {
+    min-height: 2.75rem;
+    padding: .6rem 1rem;
+    border-radius: .45rem; }
+    .vet-form-actions .btn:focus-visible {
+      outline: 2px solid #355e3b;
+      outline-offset: 3px; }
+
+.vet-form-cancel {
+  background: #fff;
+  color: #34302d;
+  border: 1px solid #bec6bf; }
+  .vet-form-cancel:hover {
+    background: #f2f5f2;
+    border-color: #65876b; }
+
+.vet-form-submit {
+  background: #2c5234;
+  color: #fff; }
+  .vet-form-submit:hover, .vet-form-submit:active {
+    background: #214329;
+    color: #fff; }
+
+@media (max-width: 575.98px) {
+  .vet-form-names,
+  .vet-form-options {
+    grid-template-columns: minmax(0, 1fr); }
+  .vet-form-actions {
+    flex-direction: column-reverse; } }
+
+.vet-list-page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 0 .75rem; }
+
+.vet-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem; }
+  .vet-list-heading h1, .vet-list-heading .h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -.025em; }
+  .vet-list-heading .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: .45rem; }
+
+.vet-list-frame {
+  background: #fff;
+  border: 1px solid #d8ded8;
+  border-radius: .75rem;
+  box-shadow: 0 0.35rem 1.25rem rgba(33, 47, 37, 0.07); }
+
+.vet-list-table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: #f1f6f1; }
+  .vet-list-table thead th {
+    background: #edf3ed;
+    color: #2d4432; }
+  .vet-list-table th,
+  .vet-list-table td {
+    padding: 0.75rem clamp(0.625rem, 2vw, 1rem);
+    border-color: #e2e8e2; }
+  .vet-list-table tbody tr:last-child > * {
+    border-bottom: 0; }
+
+.vet-list-specialties,
+.vet-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem; }
+
+.vet-list-specialty {
+  padding: .125rem .5rem;
+  border-radius: 1rem;
+  background: #eaf4ec;
+  color: #26472d;
+  font-size: .875rem; }
+
+.vet-list-actions .btn {
+  min-height: 2rem;
+  padding-inline: .65rem;
+  border-radius: .4rem; }
+
+.vet-list-edit {
+  border-color: #a5b9aa;
+  color: #244b2c; }
+  .vet-list-edit:hover {
+    border-color: #65876b;
+    background: #eaf4ec;
+    color: #1b3c23; }
+
+.vet-list-delete {
+  border-color: #dfb9b9;
+  color: #922f35; }
+  .vet-list-delete:hover {
+    border-color: #bd7378;
+    background: #fbebeb;
+    color: #762127; }
+
+.vet-list-heading .btn:focus-visible,
+.vet-list-actions .btn:focus-visible {
+  outline: 2px solid #355e3b;
+  outline-offset: 2px; }
+
+.vet-list-pagination {
+  margin-top: 1rem; }
+  .vet-list-pagination .pagination {
+    --bs-pagination-color: #2c5234;
+    --bs-pagination-hover-color: #1b3c23;
+    --bs-pagination-hover-bg: #eaf4ec;
+    --bs-pagination-active-bg: #2c5234;
+    --bs-pagination-active-border-color: #2c5234; }
+  .vet-list-pagination .page-link {
+    min-width: 2rem;
+    text-align: center; }
+
 /*# sourceMappingURL=../../../../../../target/petclinic.css.map */

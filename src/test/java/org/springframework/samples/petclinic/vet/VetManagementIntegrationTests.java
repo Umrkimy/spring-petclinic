@@ -52,8 +52,8 @@ class VetManagementIntegrationTests {
 		assertThat(response.getBody()).contains("Edit Veterinarian")
 			.containsPattern("<input(?=[^>]*name=\"firstName\")(?=[^>]*value=\"Linda\")[^>]*>")
 			.containsPattern("<input(?=[^>]*name=\"lastName\")(?=[^>]*value=\"Douglas\")[^>]*>")
-			.containsPattern("<option(?=[^>]*value=\"3\")(?=[^>]*\\bselected\\b)[^>]*>dentistry</option>")
-			.containsPattern("<option(?=[^>]*value=\"2\")(?=[^>]*\\bselected\\b)[^>]*>surgery</option>");
+			.containsPattern("<input(?=[^>]*name=\"specialtyIds\")(?=[^>]*value=\"3\")(?=[^>]*\\bchecked\\b)[^>]*>")
+			.containsPattern("<input(?=[^>]*name=\"specialtyIds\")(?=[^>]*value=\"2\")(?=[^>]*\\bchecked\\b)[^>]*>");
 	}
 
 	@Test
@@ -77,7 +77,7 @@ class VetManagementIntegrationTests {
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(response.getBody()).contains("Delete this veterinarian?", "Linda Douglas")
 			.containsPattern("<input type=\"hidden\" name=\"_csrf\" value=\"[^\"]+\"")
-			.containsPattern("<button[^>]*type=\"submit\"[^>]*>Delete Veterinarian</button>");
+			.containsPattern("<button[^>]*type=\"submit\"[^>]*>Delete</button>");
 		assertThat(client.getForEntity("/vets/3/edit", String.class).getStatusCode()).isEqualTo(HttpStatus.OK);
 	}
 

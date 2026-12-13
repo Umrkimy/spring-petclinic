@@ -1,67 +1,80 @@
 <!DOCTYPE html>
 
-<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" th:replace="~{fragments/layout :: layout (~{::body},'vets')}">
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+  th:replace="~{fragments/layout :: layout (~{::body},'vets')}">
 
 <body>
 
-  <h2 th:text="#{vets}">Veterinarians</h2>
+  <section class="vet-list-page" aria-labelledby="vet-list-title">
+    <div class="vet-list-heading">
+      <h1 id="vet-list-title" th:text="#{vets}">Veterinarians</h1>
+      <a class="btn vet-form-submit" sec:authorize="hasRole('ADMIN')" th:href="@{/vets/new}"
+        th:attr="aria-label=#{addVet}">
+        <span class="fa fa-plus" aria-hidden="true"></span>
+        <span th:text="#{vetAddAction}">Add</span>
+      </a>
+    </div>
 
-  <div class="alert alert-success" role="status" th:if="${vetSaved}" th:text="#{vetSaved}"></div>
-  <div class="alert alert-success" role="status" th:if="${vetDeleted}" th:text="#{vetDeleted}"></div>
-  <p sec:authorize="hasRole('ADMIN')">
-    <a class="btn btn-primary" th:href="@{/vets/new}" th:text="#{addVet}">Add Veterinarian</a>
-  </p>
-  <table id="vets" class="table table-striped">
-    <thead>
-      <tr>
-        <th th:text="#{name}">Name</th>
-        <th th:text="#{specialties}">Specialties</th>
-        <th sec:authorize="hasRole('ADMIN')" th:text="#{vetActions}">Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr th:each="vet : ${listVets}">
-        <td th:text="${vet.firstName + ' ' + vet.lastName}"></td>
-        <td>
-          <span th:each="specialty : ${vet.specialties}" th:text="${specialty.name + ' '}" /> <span
-            th:if="${vet.nrOfSpecialties == 0}" th:text="#{none}">none</span>
-        </td>
-        <td sec:authorize="hasRole('ADMIN')">
-          <a th:href="@{/vets/{id}/edit(id=${vet.id})}" th:text="#{editVet}">Edit Veterinarian</a>
-          <a th:href="@{/vets/{id}/delete(id=${vet.id})}" th:text="#{deleteVet}">Delete Veterinarian</a>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  <div th:if="${totalPages > 1}">
-    <span th:text="#{pages}">Pages:</span>
-    <span>[</span>
-    <span th:each="i: ${#numbers.sequence(1, totalPages)}">
-      <a th:if="${currentPage != i}" th:href="@{'/vets.html?page=__${i}__'}">[[${i}]]</a>
-      <span th:unless="${currentPage != i}">[[${i}]]</span>
-    </span>
-    <span>]&nbsp;</span>
-    <span>
-      <a th:if="${currentPage > 1}" th:href="@{'/vets.html?page=1'}" th:title="#{first}"
-        class="fa fa-fast-backward"></a>
-      <span th:unless="${currentPage > 1}" th:title="#{first}" class="fa fa-fast-backward"></span>
-    </span>
-    <span>
-      <a th:if="${currentPage > 1}" th:href="@{'/vets.html?page=__${currentPage - 1}__'}" th:title="#{previous}"
-        class="fa fa-step-backward"></a>
-      <span th:unless="${currentPage > 1}" th:title="#{previous}" class="fa fa-step-backward"></span>
-    </span>
-    <span>
-      <a th:if="${currentPage < totalPages}" th:href="@{'/vets.html?page=__${currentPage + 1}__'}" th:title="#{next}"
-        class="fa fa-step-forward"></a>
-      <span th:unless="${currentPage < totalPages}" th:title="#{next}" class="fa fa-step-forward"></span>
-    </span>
-    <span>
-      <a th:if="${currentPage < totalPages}" th:href="@{'/vets.html?page=__${totalPages}__'}" th:title="#{last}"
-        class="fa fa-fast-forward"></a>
-      <span th:unless="${currentPage < totalPages}" th:title="#{last}" class="fa fa-fast-forward"></span>
-    </span>
-  </div>
+    <div class="alert alert-success" role="status" th:if="${vetSaved}" th:text="#{vetSaved}"></div>
+    <div class="alert alert-success" role="status" th:if="${vetDeleted}" th:text="#{vetDeleted}"></div>
+
+    <div class="table-responsive vet-list-frame">
+      <table id="vets" class="table table-hover align-middle mb-0 vet-list-table">
+        <thead>
+          <tr>
+            <th scope="col" th:text="#{name}">Name</th>
+            <th scope="col" th:text="#{specialties}">Specialties</th>
+            <th scope="col" sec:authorize="hasRole('ADMIN')" th:text="#{vetActions}">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="vet : ${listVets}">
+            <th scope="row" th:text="|${vet.firstName} ${vet.lastName}|"></th>
+            <td>
+              <div class="vet-list-specialties">
+                <span class="vet-list-specialty" th:each="specialty : ${vet.specialties}" th:text="${specialty.name}"></span>
+                <span th:if="${vet.nrOfSpecialties == 0}" th:text="#{none}">none</span>
+              </div>
+            </td>
+            <td sec:authorize="hasRole('ADMIN')">
+              <div class="vet-list-actions">
+                <a class="btn btn-sm vet-list-edit" th:href="@{/vets/{id}/edit(id=${vet.id})}" th:text="#{vetEditAction}"
+                  th:attr="aria-label=#{vetEditAction} + ' ' + ${vet.firstName} + ' ' + ${vet.lastName}">Edit</a>
+                <a class="btn btn-sm vet-list-delete" th:href="@{/vets/{id}/delete(id=${vet.id})}" th:text="#{vetDeleteAction}"
+                  th:attr="aria-label=#{vetDeleteAction} + ' ' + ${vet.firstName} + ' ' + ${vet.lastName}">Delete</a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="vet-list-pagination" th:if="${totalPages > 1}" th:attr="aria-label=#{pages}">
+      <ul class="pagination pagination-sm flex-wrap mb-0">
+        <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+          <a class="page-link" th:if="${currentPage > 1}" th:href="@{/vets.html(page=1)}" th:attr="aria-label=#{first}"><span class="fa fa-angle-double-left" aria-hidden="true"></span></a>
+          <span class="page-link" th:if="${currentPage == 1}" aria-disabled="true"><span class="fa fa-angle-double-left" aria-hidden="true"></span></span>
+        </li>
+        <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+          <a class="page-link" th:if="${currentPage > 1}" th:href="@{/vets.html(page=${currentPage - 1})}" th:attr="aria-label=#{previous}"><span class="fa fa-angle-left" aria-hidden="true"></span></a>
+          <span class="page-link" th:if="${currentPage == 1}" aria-disabled="true"><span class="fa fa-angle-left" aria-hidden="true"></span></span>
+        </li>
+        <li class="page-item" th:each="i : ${#numbers.sequence(1, totalPages)}" th:classappend="${currentPage == i} ? 'active'">
+          <a class="page-link" th:if="${currentPage != i}" th:href="@{/vets.html(page=${i})}" th:text="${i}">2</a>
+          <span class="page-link" th:if="${currentPage == i}" aria-current="page" th:text="${i}">1</span>
+        </li>
+        <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+          <a class="page-link" th:if="${currentPage < totalPages}" th:href="@{/vets.html(page=${currentPage + 1})}" th:attr="aria-label=#{next}"><span class="fa fa-angle-right" aria-hidden="true"></span></a>
+          <span class="page-link" th:if="${currentPage == totalPages}" aria-disabled="true"><span class="fa fa-angle-right" aria-hidden="true"></span></span>
+        </li>
+        <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+          <a class="page-link" th:if="${currentPage < totalPages}" th:href="@{/vets.html(page=${totalPages})}" th:attr="aria-label=#{last}"><span class="fa fa-angle-double-right" aria-hidden="true"></span></a>
+          <span class="page-link" th:if="${currentPage == totalPages}" aria-disabled="true"><span class="fa fa-angle-double-right" aria-hidden="true"></span></span>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
 </body>
 
 </html>
