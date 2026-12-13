@@ -8,8 +8,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +18,7 @@ import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.samples.petclinic.owner.Owner;
 import org.springframework.samples.petclinic.owner.OwnerRepository;
@@ -137,11 +136,11 @@ public class PetClinicConcurrencyTests {
 	}
 
 	private String[] openPetForm(RestTemplate template, int ownerId) {
-		ResponseEntity<String> form = template.getForEntity("/owners/" + ownerId + "/pets/new", String.class);
-		String sessionCookie = form.getHeaders().getFirst(HttpHeaders.SET_COOKIE).split(";")[0];
-		Matcher csrfMatcher = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"").matcher(form.getBody());
-		assertThat(csrfMatcher.find()).isTrue();
-		return new String[] { sessionCookie, csrfMatcher.group(1) };
+		String sessionCookie = TestLogin.sessionCookie(port, "staff", "staff");
+		ResponseEntity<String> form = template.exchange(
+				RequestEntity.get("/owners/" + ownerId + "/pets/new").header(HttpHeaders.COOKIE, sessionCookie).build(),
+				String.class);
+		return new String[] { sessionCookie, TestLogin.csrfToken(form.getBody()) };
 	}
 
 }

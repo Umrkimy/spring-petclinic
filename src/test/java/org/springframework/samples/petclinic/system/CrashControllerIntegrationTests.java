@@ -32,12 +32,18 @@ import org.springframework.boot.jdbc.autoconfigure.DataSourceTransactionManagerA
 import org.springframework.boot.resttestclient.TestRestTemplate;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Bean;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.samples.petclinic.TestLogin;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 
@@ -60,10 +66,10 @@ class CrashControllerIntegrationTests {
 
 	@Test
 	void triggerExceptionJson() {
-		ResponseEntity<Map<String, Object>> resp = rest.exchange(
-				RequestEntity.get("http://localhost:" + port + "/oups").build(),
-				new ParameterizedTypeReference<Map<String, Object>>() {
-				});
+		ResponseEntity<Map<String, Object>> resp = rest.exchange(RequestEntity.get("http://localhost:" + port + "/oups")
+			.header(HttpHeaders.COOKIE, staffSession())
+			.build(), new ParameterizedTypeReference<Map<String, Object>>() {
+			});
 		assertThat(resp).isNotNull();
 		assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
 		assertThat(resp.getBody()).containsKey("timestamp");
@@ -78,6 +84,7 @@ class CrashControllerIntegrationTests {
 	void triggerExceptionHtml() {
 		HttpHeaders headers = new HttpHeaders();
 		headers.setAccept(List.of(MediaType.TEXT_HTML));
+		headers.add(HttpHeaders.COOKIE, staffSession());
 		ResponseEntity<String> resp = rest.exchange("http://localhost:" + port + "/oups", HttpMethod.GET,
 				new HttpEntity<>(headers), String.class);
 		assertThat(resp).isNotNull();
@@ -92,9 +99,19 @@ class CrashControllerIntegrationTests {
 				"This application has no explicit mapping for");
 	}
 
+	private String staffSession() {
+		return TestLogin.sessionCookie(port, "staff", "staff");
+	}
+
 	@SpringBootApplication(exclude = { DataSourceAutoConfiguration.class,
 			DataSourceTransactionManagerAutoConfiguration.class, HibernateJpaAutoConfiguration.class })
 	static class TestConfiguration {
+
+		@Bean
+		UserDetailsService users(PasswordEncoder encoder) {
+			return new InMemoryUserDetailsManager(
+					User.withUsername("staff").password(encoder.encode("staff")).roles("STAFF").build());
+		}
 
 	}
 
