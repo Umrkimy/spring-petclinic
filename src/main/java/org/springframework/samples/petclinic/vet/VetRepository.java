@@ -70,4 +70,11 @@ public interface VetRepository extends Repository<Vet, Integer> {
 	@CacheEvict(cacheNames = "vets", allEntries = true)
 	Vet save(Vet vet);
 
+	@Transactional(readOnly = true)
+	long countByIdLessThan(Integer id);
+
+	@Transactional
+	@CacheEvict(cacheNames = "vets", allEntries = true)
+	void delete(Vet vet);
+
 }

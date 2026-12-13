@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'vets')}">
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" th:replace="~{fragments/layout :: layout (~{::body},'vets')}">
 
 <body>
 
   <h2 th:text="#{vets}">Veterinarians</h2>
 
+  <div class="alert alert-success" role="status" th:if="${vetSaved}" th:text="#{vetSaved}"></div>
+  <div class="alert alert-success" role="status" th:if="${vetDeleted}" th:text="#{vetDeleted}"></div>
+  <p sec:authorize="hasRole('ADMIN')">
+    <a class="btn btn-primary" th:href="@{/vets/new}" th:text="#{addVet}">Add Veterinarian</a>
+  </p>
   <table id="vets" class="table table-striped">
     <thead>
       <tr>
         <th th:text="#{name}">Name</th>
         <th th:text="#{specialties}">Specialties</th>
+        <th sec:authorize="hasRole('ADMIN')" th:text="#{vetActions}">Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -19,6 +25,10 @@
         <td>
           <span th:each="specialty : ${vet.specialties}" th:text="${specialty.name + ' '}" /> <span
             th:if="${vet.nrOfSpecialties == 0}" th:text="#{none}">none</span>
+        </td>
+        <td sec:authorize="hasRole('ADMIN')">
+          <a th:href="@{/vets/{id}/edit(id=${vet.id})}" th:text="#{editVet}">Edit Veterinarian</a>
+          <a th:href="@{/vets/{id}/delete(id=${vet.id})}" th:text="#{deleteVet}">Delete Veterinarian</a>
         </td>
       </tr>
     </tbody>

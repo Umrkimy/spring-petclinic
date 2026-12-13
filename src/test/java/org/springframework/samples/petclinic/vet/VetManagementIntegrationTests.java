@@ -77,7 +77,7 @@ class VetManagementIntegrationTests {
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
 		assertThat(response.getBody()).contains("Delete this veterinarian?", "Linda Douglas")
 			.containsPattern("<input type=\"hidden\" name=\"_csrf\" value=\"[^\"]+\"")
-			.containsPattern("<button[^>]*\\bdisabled\\b[^>]*>Delete Veterinarian</button>");
+			.containsPattern("<button[^>]*type=\"submit\"[^>]*>Delete Veterinarian</button>");
 		assertThat(client.getForEntity("/vets/3/edit", String.class).getStatusCode()).isEqualTo(HttpStatus.OK);
 	}
 
