@@ -54,12 +54,6 @@ public class PetClinicConcurrencyTests {
 
 		RestTemplate template = restTemplateBuilder.baseUri("http://localhost:" + port).build();
 
-		ResponseEntity<String> form = template.getForEntity("/owners/" + ownerId + "/pets/new", String.class);
-		String sessionCookie = form.getHeaders().getFirst(HttpHeaders.SET_COOKIE).split(";")[0];
-		Matcher csrfMatcher = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"").matcher(form.getBody());
-		assertThat(csrfMatcher.find()).isTrue();
-		String csrfToken = csrfMatcher.group(1);
-
 		int threadCount = 2;
 		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
 		CountDownLatch readyLatch = new CountDownLatch(threadCount);
@@ -71,19 +65,20 @@ public class PetClinicConcurrencyTests {
 
 		for (int i = 0; i < threadCount; i++) {
 			executorService.submit(() -> {
+				String[] session = openPetForm(template, ownerId);
 				readyLatch.countDown();
 				try {
 					startLatch.await(); // Wait to start simultaneously
 
 					HttpHeaders headers = new HttpHeaders();
 					headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
-					headers.add(HttpHeaders.COOKIE, sessionCookie);
+					headers.add(HttpHeaders.COOKIE, session[0]);
 
 					MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
 					map.add("name", duplicatePetName);
 					map.add("birthDate", "2020-01-01");
 					map.add("type", "cat");
-					map.add("_csrf", csrfToken);
+					map.add("_csrf", session[1]);
 
 					HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
 
@@ -139,6 +134,14 @@ public class PetClinicConcurrencyTests {
 			.filter(p -> duplicatePetName.equalsIgnoreCase(p.getName()))
 			.count();
 		assertThat(countWithDuplicateName).isEqualTo(1);
+	}
+
+	private String[] openPetForm(RestTemplate template, int ownerId) {
+		ResponseEntity<String> form = template.getForEntity("/owners/" + ownerId + "/pets/new", String.class);
+		String sessionCookie = form.getHeaders().getFirst(HttpHeaders.SET_COOKIE).split(";")[0];
+		Matcher csrfMatcher = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"").matcher(form.getBody());
+		assertThat(csrfMatcher.find()).isTrue();
+		return new String[] { sessionCookie, csrfMatcher.group(1) };
 	}
 
 }
