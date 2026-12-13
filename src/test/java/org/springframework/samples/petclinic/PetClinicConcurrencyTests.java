@@ -8,6 +8,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,17 +65,20 @@ public class PetClinicConcurrencyTests {
 
 		for (int i = 0; i < threadCount; i++) {
 			executorService.submit(() -> {
+				String[] session = openPetForm(template, ownerId);
 				readyLatch.countDown();
 				try {
 					startLatch.await(); // Wait to start simultaneously
 
 					HttpHeaders headers = new HttpHeaders();
 					headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
+					headers.add(HttpHeaders.COOKIE, session[0]);
 
 					MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
 					map.add("name", duplicatePetName);
 					map.add("birthDate", "2020-01-01");
 					map.add("type", "cat");
+					map.add("_csrf", session[1]);
 
 					HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
 
@@ -129,6 +134,14 @@ public class PetClinicConcurrencyTests {
 			.filter(p -> duplicatePetName.equalsIgnoreCase(p.getName()))
 			.count();
 		assertThat(countWithDuplicateName).isEqualTo(1);
+	}
+
+	private String[] openPetForm(RestTemplate template, int ownerId) {
+		ResponseEntity<String> form = template.getForEntity("/owners/" + ownerId + "/pets/new", String.class);
+		String sessionCookie = form.getHeaders().getFirst(HttpHeaders.SET_COOKIE).split(";")[0];
+		Matcher csrfMatcher = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"").matcher(form.getBody());
+		assertThat(csrfMatcher.find()).isTrue();
+		return new String[] { sessionCookie, csrfMatcher.group(1) };
 	}
 
 }

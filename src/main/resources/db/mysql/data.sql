@@ -51,3 +51,6 @@ INSERT IGNORE INTO visits VALUES (1, 7, '2010-03-04', 'rabies shot');
 INSERT IGNORE INTO visits VALUES (2, 8, '2011-03-04', 'rabies shot');
 INSERT IGNORE INTO visits VALUES (3, 8, '2009-06-04', 'neutered');
 INSERT IGNORE INTO visits VALUES (4, 7, '2008-09-04', 'spayed');
+
+INSERT IGNORE INTO users (id, username, password, full_name, email, role, enabled) VALUES (1, 'admin', '$2a$10$9Q1r8xRDkGSIOWKxQswit.Uaq6wzLQixHdGN9PBdClg56IFjSr5/K', 'Clinic Admin', 'admin@petclinic.local', 'ADMIN', TRUE);
+INSERT IGNORE INTO users (id, username, password, full_name, email, role, enabled) VALUES (2, 'staff', '$2a$10$fs9snlMQkGZ0wtGP.8drPO0kbUS.EMpWJSEqeoR5FVWJxUoHsm3/S', 'Clinic Staff', 'staff@petclinic.local', 'STAFF', TRUE);
