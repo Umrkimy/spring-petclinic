@@ -24,12 +24,12 @@ import jakarta.validation.constraints.Size;
 
 public class VetForm {
 
-	@NotBlank
-	@Size(max = 30)
+	@NotBlank(message = "{vetNameRequired}")
+	@Size(max = 30, message = "{vetNameTooLong}")
 	private String firstName;
 
-	@NotBlank
-	@Size(max = 30)
+	@NotBlank(message = "{vetNameRequired}")
+	@Size(max = 30, message = "{vetNameTooLong}")
 	private String lastName;
 
 	private List<Integer> specialtyIds = new ArrayList<>();

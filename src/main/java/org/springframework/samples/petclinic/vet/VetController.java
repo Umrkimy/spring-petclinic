@@ -15,16 +15,26 @@
  */
 package org.springframework.samples.petclinic.vet;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
+import jakarta.validation.Valid;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
@@ -39,15 +49,29 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 class VetController {
 
+	private static final int PAGE_SIZE = 5;
+
 	private final VetRepository vetRepository;
 
 	public VetController(VetRepository vetRepository) {
 		this.vetRepository = vetRepository;
 	}
 
+	@InitBinder("vetForm")
+	void bindVetForm(WebDataBinder binder) {
+		binder.setAllowedFields("firstName", "lastName", "specialtyIds");
+	}
+
 	@GetMapping("/vets/new")
 	public String showAddVetForm(Model model) {
-		return showVetForm(new VetForm(), false, model);
+		model.addAttribute("vetForm", new VetForm());
+		return showVetForm(false, this.vetRepository.findSpecialties(), model);
+	}
+
+	@PostMapping("/vets/new")
+	public String addVet(@Valid @ModelAttribute("vetForm") VetForm form, BindingResult errors, Model model,
+			RedirectAttributes redirect) {
+		return saveVet(new Vet(), form, errors, model, redirect);
 	}
 
 	@GetMapping("/vets/{vetId}/edit")
@@ -57,7 +81,14 @@ class VetController {
 		form.setFirstName(vet.getFirstName());
 		form.setLastName(vet.getLastName());
 		form.setSpecialtyIds(vet.getSpecialties().stream().map(Specialty::getId).toList());
-		return showVetForm(form, true, model);
+		model.addAttribute("vetForm", form);
+		return showVetForm(true, this.vetRepository.findSpecialties(), model);
+	}
+
+	@PostMapping("/vets/{vetId}/edit")
+	public String updateVet(@PathVariable int vetId, @Valid @ModelAttribute("vetForm") VetForm form,
+			BindingResult errors, Model model, RedirectAttributes redirect) {
+		return saveVet(findVet(vetId), form, errors, model, redirect);
 	}
 
 	@GetMapping("/vets/{vetId}/delete")
@@ -66,10 +97,39 @@ class VetController {
 		return "vets/deleteVet";
 	}
 
-	private String showVetForm(VetForm form, boolean editing, Model model) {
-		model.addAttribute("vetForm", form);
+	@PostMapping("/vets/{vetId}/delete")
+	public String deleteVet(@PathVariable int vetId, RedirectAttributes redirect) {
+		this.vetRepository.delete(findVet(vetId));
+		redirect.addFlashAttribute("vetDeleted", true);
+		return "redirect:/vets.html";
+	}
+
+	private String saveVet(Vet vet, VetForm form, BindingResult errors, Model model, RedirectAttributes redirect) {
+		List<Specialty> specialties = this.vetRepository.findSpecialties();
+		List<Integer> specialtyIds = form.getSpecialtyIds();
+		Set<Integer> selectedIds = specialtyIds == null ? Set.of() : new HashSet<>(specialtyIds);
+		List<Specialty> selected = specialties.stream()
+			.filter(specialty -> selectedIds.contains(specialty.getId()))
+			.toList();
+		if (!errors.hasFieldErrors("specialtyIds") && selected.size() != selectedIds.size()) {
+			errors.rejectValue("specialtyIds", "vetSpecialtiesInvalid");
+		}
+		if (errors.hasErrors()) {
+			return showVetForm(!vet.isNew(), specialties, model);
+		}
+
+		vet.setFirstName(form.getFirstName());
+		vet.setLastName(form.getLastName());
+		vet.replaceSpecialties(selected);
+		Vet saved = this.vetRepository.save(vet);
+		redirect.addAttribute("page", this.vetRepository.countByIdLessThan(saved.getId()) / PAGE_SIZE + 1);
+		redirect.addFlashAttribute("vetSaved", true);
+		return "redirect:/vets.html";
+	}
+
+	private String showVetForm(boolean editing, List<Specialty> specialties, Model model) {
 		model.addAttribute("editing", editing);
-		model.addAttribute("specialties", this.vetRepository.findSpecialties());
+		model.addAttribute("specialties", specialties);
 		return "vets/vetForm";
 	}
 
@@ -98,9 +158,8 @@ class VetController {
 	}
 
 	private Page<Vet> findPaginated(int page) {
-		int pageSize = 5;
 		int safePage = Math.max(page, 1);
-		Pageable pageable = PageRequest.of(safePage - 1, pageSize);
+		Pageable pageable = PageRequest.of(safePage - 1, PAGE_SIZE, Sort.by("id"));
 		return vetRepository.findAll(pageable);
 	}
 
