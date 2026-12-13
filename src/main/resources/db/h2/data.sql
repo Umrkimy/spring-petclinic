@@ -51,3 +51,6 @@ INSERT INTO visits VALUES (default, 7, '2013-01-01', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-02', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-03', 'neutered');
 INSERT INTO visits VALUES (default, 7, '2013-01-04', 'spayed');
+
+INSERT INTO users (username, password, full_name, email, role, enabled) VALUES ('admin', '$2a$10$9Q1r8xRDkGSIOWKxQswit.Uaq6wzLQixHdGN9PBdClg56IFjSr5/K', 'Clinic Admin', 'admin@petclinic.local', 'ADMIN', TRUE);
+INSERT INTO users (username, password, full_name, email, role, enabled) VALUES ('staff', '$2a$10$fs9snlMQkGZ0wtGP.8drPO0kbUS.EMpWJSEqeoR5FVWJxUoHsm3/S', 'Clinic Staff', 'staff@petclinic.local', 'STAFF', TRUE);

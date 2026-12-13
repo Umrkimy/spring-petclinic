@@ -51,3 +51,6 @@ INSERT INTO visits (pet_id, visit_date, description) SELECT 7, '2010-03-04', 'ra
 INSERT INTO visits (pet_id, visit_date, description) SELECT 8, '2011-03-04', 'rabies shot' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=2);
 INSERT INTO visits (pet_id, visit_date, description) SELECT 8, '2009-06-04', 'neutered' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=3);
 INSERT INTO visits (pet_id, visit_date, description) SELECT 7, '2008-09-04', 'spayed' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=4);
+
+INSERT INTO users (username, password, full_name, email, role, enabled) SELECT 'admin', '$2a$10$9Q1r8xRDkGSIOWKxQswit.Uaq6wzLQixHdGN9PBdClg56IFjSr5/K', 'Clinic Admin', 'admin@petclinic.local', 'ADMIN', TRUE WHERE NOT EXISTS (SELECT * FROM users WHERE username='admin');
+INSERT INTO users (username, password, full_name, email, role, enabled) SELECT 'staff', '$2a$10$fs9snlMQkGZ0wtGP.8drPO0kbUS.EMpWJSEqeoR5FVWJxUoHsm3/S', 'Clinic Staff', 'staff@petclinic.local', 'STAFF', TRUE WHERE NOT EXISTS (SELECT * FROM users WHERE username='staff');
