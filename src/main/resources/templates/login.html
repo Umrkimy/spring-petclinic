@@ -4,40 +4,77 @@
 
 <body>
 
-  <section class="auth-page" aria-labelledby="login-title">
-    <div class="auth-card">
-      <div class="auth-card-icon" aria-hidden="true"><span class="fa fa-paw"></span></div>
-      <h1 id="login-title" th:text="#{login}">Login</h1>
-      <p class="auth-subtitle" th:text="#{loginSubtitle}">Sign in to manage owners, pets and visits.</p>
-
-      <div th:if="${param.error}" class="auth-alert auth-alert-error" role="alert">
-        <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
-        <span th:text="#{loginError}">Wrong username or password</span>
-      </div>
-      <div th:if="${param.logout}" class="auth-alert auth-alert-success" role="status">
-        <span class="fa fa-check-circle" aria-hidden="true"></span>
-        <span th:text="#{loggedOut}">You have been logged out</span>
-      </div>
-
-      <form th:action="@{/login}" method="post" id="login-form">
-        <div class="auth-field">
-          <label for="username" class="form-label" th:text="#{username}">Username</label>
-          <div class="auth-input">
-            <span class="fa fa-user" aria-hidden="true"></span>
-            <input class="form-control" type="text" id="username" name="username" autocomplete="username" required autofocus />
-          </div>
+  <section class="auth">
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <span class="fa fa-paw auth-brand-paw" aria-hidden="true"></span>
+        <div>
+          <div class="auth-brand-mark" aria-hidden="true"><span class="fa fa-paw"></span></div>
+          <h2 th:text="'PetClinic'">PetClinic</h2>
+          <p th:text="#{loginBrandText}">Owners, pets, visits and vets in one place.</p>
         </div>
-        <div class="auth-field">
-          <label for="password" class="form-label" th:text="#{password}">Password</label>
-          <div class="auth-input">
-            <span class="fa fa-lock" aria-hidden="true"></span>
-            <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required />
+        <ul class="auth-brand-list">
+          <li><span class="fa fa-users" aria-hidden="true"></span><span th:text="#{owners}">Owners</span></li>
+          <li><span class="fa fa-paw" aria-hidden="true"></span><span th:text="#{pets}">Pets</span></li>
+          <li><span class="fa fa-user-md" aria-hidden="true"></span><span th:text="#{vets}">Veterinarians</span></li>
+        </ul>
+      </aside>
+
+      <div class="auth-panel">
+        <h1 id="login-title" th:text="#{loginWelcome}">Welcome back</h1>
+        <p class="auth-subtitle" th:text="#{loginSubtitle}">Sign in to manage owners, pets and visits.</p>
+
+        <p th:if="${param.logout}" class="auth-notice auth-notice-ok" role="status">
+          <span class="fa fa-check-circle" aria-hidden="true"></span>
+          <span th:text="#{loggedOut}">You have been logged out</span>
+        </p>
+        <p th:if="${param.error}" class="auth-notice auth-notice-error" role="alert" id="login-error">
+          <span class="fa fa-exclamation-circle" aria-hidden="true"></span>
+          <span th:text="#{loginError}">Wrong username or password</span>
+        </p>
+
+        <form th:action="@{/login}" method="post" id="login-form" aria-labelledby="login-title"
+          th:with="failed=${param.error != null}">
+          <div class="auth-field">
+            <label for="username" th:text="#{username}">Username</label>
+            <div class="auth-input">
+              <span class="fa fa-user" aria-hidden="true"></span>
+              <input class="form-control" th:classappend="${failed} ? 'is-invalid'" type="text" id="username"
+                name="username" autocomplete="username" required autofocus
+                th:attr="aria-describedby=${failed} ? 'login-error' : null" />
+            </div>
           </div>
-        </div>
-        <button type="submit" class="btn auth-submit" th:text="#{login}">Login</button>
-      </form>
+          <div class="auth-field">
+            <label for="password" th:text="#{password}">Password</label>
+            <div class="auth-input">
+              <span class="fa fa-lock" aria-hidden="true"></span>
+              <input class="form-control" th:classappend="${failed} ? 'is-invalid'" type="password" id="password"
+                name="password" autocomplete="current-password" required
+                th:attr="aria-describedby=${failed} ? 'login-error' : null" />
+              <button type="button" class="auth-toggle" id="toggle-password" aria-controls="password" aria-pressed="false"
+                th:attr="aria-label=#{showPassword}">
+                <span class="fa fa-eye" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit">
+            <span th:text="#{login}">Login</span>
+            <span class="fa fa-arrow-right" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
     </div>
   </section>
+
+  <script>
+    document.getElementById('toggle-password').addEventListener('click', function () {
+      var input = document.getElementById('password');
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      this.setAttribute('aria-pressed', show);
+      this.firstElementChild.className = show ? 'fa fa-eye-slash' : 'fa fa-eye';
+    });
+  </script>
 
 </body>
 
