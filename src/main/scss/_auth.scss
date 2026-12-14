@@ -241,6 +241,46 @@ $clinic-danger-bg: #fdf0ef;
   }
 }
 
+.auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.auth-field-error,
+.auth-field-help {
+  margin: .35rem 0 0;
+  font-size: .85rem;
+}
+
+.auth-field-error {
+  color: $clinic-danger;
+}
+
+.auth-field-help {
+  color: $clinic-muted;
+}
+
+.auth-switch {
+  margin: 1.5rem 0 0;
+  color: $clinic-muted;
+  text-align: center;
+
+  a {
+    margin-left: .25rem;
+    color: $clinic-forest;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: $clinic-leaf;
+    text-underline-offset: .2em;
+
+    &:hover,
+    &:focus {
+      color: $clinic-leaf;
+    }
+  }
+}
+
 @media (max-width: 767.98px) {
   .auth {
     padding-top: 1.25rem;
@@ -281,6 +321,10 @@ $clinic-danger-bg: #fdf0ef;
 
   .auth-panel {
     padding: 1.75rem 1.5rem 2rem;
+  }
+
+  .auth-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
