@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'register')}">
+
+<body>
+
+  <section class="auth">
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <span class="fa fa-paw auth-brand-paw" aria-hidden="true"></span>
+        <div>
+          <div class="auth-brand-mark" aria-hidden="true"><span class="fa fa-paw"></span></div>
+          <h2 th:text="'PetClinic'">PetClinic</h2>
+          <p th:text="#{registerBrandText}">Join the clinic team and start looking after owners and their pets.</p>
+        </div>
+        <ul class="auth-brand-list">
+          <li><span class="fa fa-user-plus" aria-hidden="true"></span><span th:text="#{registerStepAccount}">Create your staff account</span></li>
+          <li><span class="fa fa-sign-in" aria-hidden="true"></span><span th:text="#{registerStepLogin}">Log in with your username</span></li>
+          <li><span class="fa fa-paw" aria-hidden="true"></span><span th:text="#{registerStepWork}">Manage owners, pets and visits</span></li>
+        </ul>
+      </aside>
+
+      <div class="auth-panel">
+        <h1 id="register-title" th:text="#{registerTitle}">Create your account</h1>
+        <p class="auth-subtitle" th:text="#{registerSubtitle}">Sign up as clinic staff.</p>
+
+        <form th:action="@{/register}" th:object="${registerForm}" method="post" id="register-form"
+          aria-labelledby="register-title" novalidate>
+          <div class="auth-field" th:with="bad=${#fields.hasErrors('fullName')}">
+            <label for="fullName" th:text="#{fullName}">Full Name</label>
+            <div class="auth-input">
+              <span class="fa fa-id-card-o" aria-hidden="true"></span>
+              <input class="form-control" th:classappend="${bad} ? 'is-invalid'" type="text" th:field="*{fullName}"
+                autocomplete="name" maxlength="100" required autofocus
+                th:attr="aria-invalid=${bad},aria-describedby=${bad} ? 'fullName-error' : null" />
+            </div>
+            <p class="auth-field-error" id="fullName-error" th:if="${bad}" th:errors="*{fullName}"></p>
+          </div>
+          <div class="auth-field" th:with="bad=${#fields.hasErrors('email')}">
+            <label for="email" th:text="#{email}">Email</label>
+            <div class="auth-input">
+              <span class="fa fa-envelope" aria-hidden="true"></span>
+              <input class="form-control" th:classappend="${bad} ? 'is-invalid'" type="email" th:field="*{email}"
+                autocomplete="email" maxlength="100" required
+                th:attr="aria-invalid=${bad},aria-describedby=${bad} ? 'email-error' : null" />
+            </div>
+            <p class="auth-field-error" id="email-error" th:if="${bad}" th:errors="*{email}"></p>
+          </div>
+          <div class="auth-field" th:with="bad=${#fields.hasErrors('username')}">
+            <label for="username" th:text="#{username}">Username</label>
+            <div class="auth-input">
+              <span class="fa fa-user" aria-hidden="true"></span>
+              <input class="form-control" th:classappend="${bad} ? 'is-invalid'" type="text" th:field="*{username}"
+                autocomplete="username" maxlength="50" required
+                th:attr="aria-invalid=${bad},aria-describedby=${bad} ? 'username-error' : 'username-help'" />
+            </div>
+            <p class="auth-field-error" id="username-error" th:if="${bad}" th:errors="*{username}"></p>
+            <p class="auth-field-help" id="username-help" th:unless="${bad}" th:text="#{registerUsernameHelp}">help</p>
+          </div>
+          <div class="auth-row">
+            <div class="auth-field" th:with="bad=${#fields.hasErrors('password')}">
+              <label for="password" th:text="#{password}">Password</label>
+              <div class="auth-input">
+                <span class="fa fa-lock" aria-hidden="true"></span>
+                <input class="form-control" th:classappend="${bad} ? 'is-invalid'" type="password" id="password"
+                  name="password" autocomplete="new-password" minlength="8" maxlength="72" required
+                  th:attr="aria-invalid=${bad},aria-describedby=${bad} ? 'password-error' : 'password-help'" />
+              </div>
+              <p class="auth-field-error" id="password-error" th:if="${bad}" th:errors="*{password}"></p>
+              <p class="auth-field-help" id="password-help" th:unless="${bad}" th:text="#{registerPasswordHelp}">help</p>
+            </div>
+            <div class="auth-field" th:with="bad=${#fields.hasErrors('confirmPassword')}">
+              <label for="confirmPassword" th:text="#{confirmPassword}">Confirm Password</label>
+              <div class="auth-input">
+                <span class="fa fa-lock" aria-hidden="true"></span>
+                <input class="form-control" th:classappend="${bad} ? 'is-invalid'" type="password"
+                  id="confirmPassword" name="confirmPassword" autocomplete="new-password" maxlength="72" required
+                  th:attr="aria-invalid=${bad},aria-describedby=${bad} ? 'confirmPassword-error' : null" />
+              </div>
+              <p class="auth-field-error" id="confirmPassword-error" th:if="${bad}" th:errors="*{confirmPassword}"></p>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit">
+            <span th:text="#{createAccount}">Create account</span>
+            <span class="fa fa-arrow-right" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          <span th:text="#{haveAccount}">Already have an account?</span>
+          <a th:href="@{/login}" th:text="#{login}">Login</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>
