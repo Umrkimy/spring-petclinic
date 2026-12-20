@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org"
+  th:replace="~{fragments/layout :: layout (~{::body},'admin')}">
+
+<body>
+
+  <h1 th:text="#{adminDashboard}">Admin Dashboard</h1>
+
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6" th:text="${ownerCount}">0</div>
+          <div th:text="#{adminOwners}">Owners</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6" th:text="${petCount}">0</div>
+          <div th:text="#{adminPets}">Pets</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6" th:text="${vetCount}">0</div>
+          <div th:text="#{adminVets}">Vets</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6" th:text="${visitCount}">0</div>
+          <div th:text="#{adminVisits}">Visits</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6" th:text="${staffCount}">0</div>
+          <div th:text="#{adminStaff}">Staff accounts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

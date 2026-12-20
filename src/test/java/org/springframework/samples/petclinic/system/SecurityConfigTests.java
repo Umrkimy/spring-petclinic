@@ -52,7 +52,7 @@ class SecurityConfigTests {
 	@Test
 	@WithMockUser(roles = "ADMIN")
 	void adminCanOpenAdminPages() throws Exception {
-		this.mockMvc.perform(get("/admin")).andExpect(status().isNotFound());
+		this.mockMvc.perform(get("/admin")).andExpect(status().isOk());
 	}
 
 	@Test
