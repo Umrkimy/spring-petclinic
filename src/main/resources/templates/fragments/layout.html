@@ -54,6 +54,14 @@
             <span th:text="#{vets}">Veterinarians</span>
           </li>
 
+          <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+            <a th:class="${menu=='admin' ? 'nav-link active' : 'nav-link'}" th:href="@{/admin}"
+              th:attr="aria-current=${menu=='admin' ? 'page' : null}">
+              <span class="fa fa-dashboard" aria-hidden="true"></span>
+              <span th:text="#{adminDashboard}">Admin Dashboard</span>
+            </a>
+          </li>
+
           <li
             th:replace="~{::menuItem ('/oups','error','trigger a RuntimeException to see how it is handled','exclamation-triangle',#{error})}">
             <span class="fa exclamation-triangle" aria-hidden="true"></span>

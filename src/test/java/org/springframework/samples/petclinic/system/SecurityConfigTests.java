@@ -52,7 +52,15 @@ class SecurityConfigTests {
 	@Test
 	@WithMockUser(roles = "ADMIN")
 	void adminCanOpenAdminPages() throws Exception {
-		this.mockMvc.perform(get("/admin")).andExpect(status().isOk());
+		this.mockMvc.perform(get("/admin"))
+			.andExpect(status().isOk())
+			.andExpect(content().string(containsString("class=\"nav-link active\" href=\"/admin\"")));
+	}
+
+	@Test
+	@WithMockUser(roles = "ADMIN")
+	void navbarShowsDashboardForAdmin() throws Exception {
+		this.mockMvc.perform(get("/")).andExpect(content().string(containsString("href=\"/admin\"")));
 	}
 
 	@Test
@@ -87,13 +95,16 @@ class SecurityConfigTests {
 	@Test
 	@WithMockUser(roles = "STAFF")
 	void navbarShowsLogoutWhenLoggedIn() throws Exception {
-		this.mockMvc.perform(get("/")).andExpect(content().string(containsString("action=\"/logout\"")));
+		this.mockMvc.perform(get("/"))
+			.andExpect(content().string(containsString("action=\"/logout\"")))
+			.andExpect(content().string(not(containsString("href=\"/admin\""))));
 	}
 
 	@Test
 	void navbarShowsLoginWhenLoggedOut() throws Exception {
 		this.mockMvc.perform(get("/"))
 			.andExpect(content().string(containsString("href=\"/login\"")))
+			.andExpect(content().string(not(containsString("href=\"/admin\""))))
 			.andExpect(content().string(not(containsString("action=\"/logout\""))));
 	}
 
