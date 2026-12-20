@@ -24,6 +24,10 @@
         <h1 id="login-title" th:text="#{loginWelcome}">Welcome back</h1>
         <p class="auth-subtitle" th:text="#{loginSubtitle}">Sign in to manage owners, pets and visits.</p>
 
+        <p th:if="${param.registered}" class="auth-notice auth-notice-ok" role="status">
+          <span class="fa fa-check-circle" aria-hidden="true"></span>
+          <span th:text="#{registerSuccess}">Account created. You can log in now.</span>
+        </p>
         <p th:if="${param.logout}" class="auth-notice auth-notice-ok" role="status">
           <span class="fa fa-check-circle" aria-hidden="true"></span>
           <span th:text="#{loggedOut}">You have been logged out</span>
@@ -62,6 +66,11 @@
             <span class="fa fa-arrow-right" aria-hidden="true"></span>
           </button>
         </form>
+
+        <p class="auth-switch">
+          <span th:text="#{noAccount}">New staff member?</span>
+          <a th:href="@{/register}" th:text="#{createAccount}">Create account</a>
+        </p>
       </div>
     </div>
   </section>
