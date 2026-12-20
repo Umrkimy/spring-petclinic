@@ -50,6 +50,49 @@
     </div>
   </div>
 
+  <div class="row g-4 mt-1">
+    <section class="col-lg-8">
+      <h2 th:text="#{adminRecentVisits}">Recent visits</h2>
+      <div class="table-responsive">
+        <table class="table table-striped" id="recentVisits">
+          <thead>
+            <tr>
+              <th scope="col" th:text="#{date}">Date</th>
+              <th scope="col" th:text="#{pet}">Pet</th>
+              <th scope="col" th:text="#{owner}">Owner</th>
+              <th scope="col" th:text="#{description}">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="visit : ${recentVisits}">
+              <td class="text-nowrap" th:text="${visit.visitDate}"></td>
+              <td th:text="${visit.pet}"></td>
+              <td th:text="${visit.owner}"></td>
+              <td class="text-break" th:text="${visit.description}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="col-lg-4">
+      <h2 th:text="#{adminPetsByType}">Pets by type</h2>
+      <table class="table table-striped" id="petsByType">
+        <thead>
+          <tr>
+            <th scope="col" th:text="#{type}">Type</th>
+            <th scope="col" class="text-end" th:text="#{pets}">Pets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="row : ${petsByType}">
+            <td th:text="${row.petType}"></td>
+            <td class="text-end" th:text="${row.petCount}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
 </body>
 
 </html>

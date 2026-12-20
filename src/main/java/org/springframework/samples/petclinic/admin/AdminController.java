@@ -35,6 +35,8 @@ class AdminController {
 		model.addAttribute("vetCount", this.dashboardService.countVets());
 		model.addAttribute("visitCount", this.dashboardService.countVisits());
 		model.addAttribute("staffCount", this.dashboardService.countStaff());
+		model.addAttribute("recentVisits", this.dashboardService.recentVisits());
+		model.addAttribute("petsByType", this.dashboardService.petsByType());
 		return "admin/dashboard";
 	}
 
