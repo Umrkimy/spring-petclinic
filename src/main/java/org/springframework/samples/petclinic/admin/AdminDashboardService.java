@@ -15,6 +15,9 @@
  */
 package org.springframework.samples.petclinic.admin;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 
@@ -45,6 +48,35 @@ class AdminDashboardService {
 
 	long countStaff() {
 		return count("select count(*) from users");
+	}
+
+	List<RecentVisit> recentVisits() {
+		return this.jdbcClient.sql("""
+				select v.visit_date, p.name as pet, concat_ws(' ', o.first_name, o.last_name) as owner,
+				       v.description
+				from visits v
+				left join pets p on p.id = v.pet_id
+				left join owners o on o.id = p.owner_id
+				where v.visit_date is not null
+				order by v.visit_date desc, v.id desc
+				limit 10
+				""").query(RecentVisit.class).list();
+	}
+
+	List<PetTypeCount> petsByType() {
+		return this.jdbcClient.sql("""
+				select t.name as pet_type, count(p.id) as pet_count
+				from types t
+				left join pets p on p.type_id = t.id
+				group by t.id, t.name
+				order by t.name
+				""").query(PetTypeCount.class).list();
+	}
+
+	record RecentVisit(LocalDate visitDate, String pet, String owner, String description) {
+	}
+
+	record PetTypeCount(String petType, long petCount) {
 	}
 
 	private long count(String sql) {
